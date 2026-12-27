@@ -1,18 +1,23 @@
 # 🔬 PaperLens AI
 
-A local multimodal research assistant built with Streamlit and Ollama.
+A local multimodal AI research assistant that lets users explore research PDFs, ask questions, and analyze charts.
 
-## Features
+## 📸 Dashboard Preview
 
-- Multiple PDF uploads
-- Research question answering
-- Local AI-generated text answers
-- PDF page previews
-- AI-powered chart analysis
-- Clickable source references
-- Chat history
+![PaperLens AI Dashboard](dashboard.png)
 
-## Technologies
+## ✨ Features
+
+- 📄 Multiple PDF uploads
+- 💬 AI-powered research chat
+- 🔍 Keyword and synonym search
+- 📊 AI chart analysis
+- 🖼️ PDF page previews
+- 📌 Clickable source references
+- 🧠 Local AI using Ollama
+- 🎨 Interactive Streamlit dashboard
+
+## 🛠️ Technologies
 
 - Python
 - Streamlit
@@ -21,44 +26,84 @@ A local multimodal research assistant built with Streamlit and Ollama.
 - Llama 3.2
 - Gemma 3
 
-## Installation
+## 📂 Project Structure
 
-Install Python and Ollama first.
-
-Install Python dependencies:
-
-```powershell
-python -m pip install -r requirements.txt
+```text
+PaperLens-AI/
+├── paperlens.py
+├── evaluate.py
+├── requirements.txt
+├── dashboard.png
+├── README.md
+└── .gitignore
 ```
 
-Download local models:
+## 🚀 Installation
+
+### 1. Clone the repository
+
+```powershell
+git clone https://github.com/mallelahemanth315-beep/PaperLens-AI.git
+cd PaperLens-AI
+```
+
+### 2. Create a virtual environment
+
+```powershell
+python -m venv .venv
+```
+
+### 3. Install dependencies
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+```
+
+### 4. Install Ollama
+
+Download Ollama from:
+
+https://ollama.com/download/windows
+
+### 5. Download AI models
 
 ```powershell
 ollama pull llama3.2:1b
 ollama pull gemma3:4b
 ```
 
-Run the application:
+### 6. Run PaperLens AI
 
 ```powershell
-python -m streamlit run paperlens.py
+.\.venv\Scripts\python.exe -m streamlit run paperlens.py
 ```
 
-## How It Works
+## 🧠 How It Works
 
 1. Upload research PDFs.
-2. Ask a question.
-3. The app retrieves matching text.
-4. Llama generates an answer using the retrieved text.
-5. Select a PDF page to analyze charts with Gemma.
+2. Extract text from each page.
+3. Search for relevant passages.
+4. Generate answers using Llama 3.2.
+5. Display source pages.
+6. Analyze charts using Gemma 3.
 
-## Limitations
+## 📊 Evaluation
 
-- Text retrieval uses keywords and synonyms.
-- AI can make mistakes when interpreting charts.
+The `evaluate.py` script tests retrieval accuracy using sample PDFs.
+
+Place `machine-learning.pdf` and `renewable-energy.pdf` in the project folder before running the evaluation.
+
+```powershell
+.\.venv\Scripts\python.exe evaluate.py
+```
+
+## ⚠️ Limitations
+
+- Search currently uses keywords and synonyms.
+- Chart analysis may misread small labels or values.
 - Scanned PDFs may require OCR.
-- Local model speed depends on hardware.
+- AI response speed depends on hardware.
 
-## Author
+## 👨‍💻 Author
 
 Hemanth Mallela
